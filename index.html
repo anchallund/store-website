@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khalsa Store | Sikh Cultural & Spiritual Goods</title>
+<style>
+  /* ========== GLOBAL STYLES ========== */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    background: #fffaf3;
+    color: #333;
+  }
+
+  header {
+    background: #002366;
+    color: #fff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  .cart-btn {
+    background: #f68b1f;
+    border: none;
+    padding: 10px 20px;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  .cart-btn:hover {
+    background: #fff;
+    color: #002366;
+  }
+
+  /* ========== NAVIGATION ========== */
+  nav {
+    background: #f68b1f;
+    padding: 10px;
+    text-align: center;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  nav a:hover {
+    color: #002366;
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+      url('https://upload.wikimedia.org/wikipedia/commons/5/5d/Golden_Temple_night.jpg') center/cover no-repeat;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+  }
+  .hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+  }
+  .hero button {
+    background: #f68b1f;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-size: 1rem;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .hero button:hover {
+    background: #fff;
+    color: #002366;
+  }
+
+  /* ========== PRODUCT SECTIONS ========== */
+  section {
+    padding: 60px 20px;
+  }
+  section h2 {
+    color: #002366;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .product {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .product:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+  .product img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+  .product h3 {
+    padding: 10px;
+    color: #002366;
+  }
+  .product p {
+    padding: 0 10px 10px;
+    font-size: 0.9em;
+    color: #555;
+  }
+  .product button {
+    background: #f68b1f;
+    border: none;
+    width: calc(100% - 20px);
+    margin: 10px;
+    color: white;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .product button:hover {
+    background: #002366;
+  }
+
+  /* ========== CHECKOUT SECTION ========== */
+  #checkout {
+    background: #fff;
+    border-radius: 8px;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  #checkout h2 {
+    margin-bottom: 20px;
+    text-align: center;
+    color: #002366;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+  label {
+    margin-top: 10px;
+    font-weight: 600;
+  }
+  input, select {
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  .checkout-btn {
+    margin-top: 20px;
+    padding: 12px;
+    background: #002366;
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .checkout-btn:hover {
+    background: #f68b1f;
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: #002366;
+    color: white;
+    text-align: center;
+    padding: 20px 10px;
+    margin-top: 50px;
+  }
+
+  @media(max-width: 768px) {
+    header {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+
+  <header>
+    <h1>Khalsa Store</h1>
+    <button class="cart-btn" onclick="openCheckout()">🛒 Cart (<span id="cartCount">0</span>)</button>
+  </header>
+
+  <nav>
+    <a href="#spiritual">Spiritual</a>
+    <a href="#accessories">Accessories</a>
+  </nav>
+
+ 
+  <div class="hero">
+    <h2>Welcome to Khalsa Store</h2>
+    <p>Authentic Sikh cultural & spiritual products delivered to your home.</p>
+    <button onclick="scrollToProducts()">Shop Now</button>
+  </div>
+
+  <section id="spiritual">
+    <h2>Spiritual Essentials</h2>
+    <div class="product-grid">
+      <div class="product">
+        <img src="kirpan.jpg">
+        <p>$50</p>
+        <h3>Kirpan</h3>
+        <p>Symbol of courage and faith.</p>
+        <button onclick="addToCart('Kirpan')">Add to Cart</button>
+    </div>
+
+      <div class="product">
+        <img src="kara.jpg">
+        <p>$15</p>
+        <h3>Kara</h3>
+        <p>Steel bracelet of unity and strength.</p>
+        <button onclick="addToCart('Kara')">Add to Cart</button>
+    </div>
+
+      <div class="product">
+        <img src="dastar.jpg">
+        <p>$30</p>
+        <h3>Dastar</h3>
+        <p>Elegant Sikh turban fabric.</p>
+        <button onclick="addToCart('Dastar')">Add to Cart</button>
+    </div>
+
+      <div class="product">
+        <img src="Khanda Emblem.jpg">
+        <p>$25</p>
+        <h3>Khanda Emblem</h3>
+        <p>Iconic Sikh symbol for home or car.</p>
+        <button onclick="addToCart('Khanda Emblem')">Add to Cart</button>
+    </div>
+
+      <div class="product"> 
+        <img src="chaur sahib.jpg">
+        <p>$40</p>
+        <h3>Chaur Sahib</h3>
+        <p>Used in Gurudwaras for respect to Guru Granth Sahib.</p>
+        <button onclick="addToCart('Chaur Sahib')">Add to Cart</button>
+    </div>
+
+      <div class="product">
+        <img src="nishan sahib.jpg">
+        <p>$35</p>
+        <h3>Nishan Sahib</h3>
+        <p>Traditional Sikh flag for homes & temples.</p>
+        <button onclick="addToCart('Nishan Sahib')">Add to Cart</button>
+    </div>
+
+    </div>
+  </section>
+
+  
+
+  
+  <section id="accessories">
+    <h2>Accessories</h2>
+    <div class="product-grid">
+      <div class="product">
+        <img src="keychain.jpg">
+        <p>$15</p>
+        <h3>Khanda Keychain</h3>
+        <p>Metal keychain with Sikh emblem.</p>
+        <button onclick="addToCart('Khanda Keychain')">Add to Cart</button>
+    </div>
+
+      <div class="product">
+        <img src="pendant.jpg">
+        <p>$25</p>
+        <h3>Khanda Pendant</h3>
+        <p>Elegant pendant for daily wear.</p>
+        <button onclick="addToCart('Khanda Pendant')">Add to Cart</button>
+    </div>
+
+      <div class="product">
+        <img src="mug.jpg">
+        <p>$20</p>
+        <h3>Khalsa Mug</h3>
+        <p>Printed mug with Sikh design.</p>
+        <button onclick="addToCart('Khalsa Mug')">Add to Cart</button>
+    </div>
+
+      <div class="product">
+        <img src="wallet.jpg">
+        <p>$10</p>
+        <h3>Leather Wallet</h3>
+        <p>Stylish wallet with embossed Khanda.</p>
+        <button onclick="addToCart('Leather Wallet')">Add to Cart</button>
+    </div>
+
+      <div class="product">
+        <img src="hanging.jpg">
+        <p>$25</p>
+        <h3>Car Hanging</h3>
+        <p>Spiritual car accessory.</p>
+        <button onclick="addToCart('Car Hanging')">Add to Cart</button>
+    </div>
+    
+    </div>
+  </section>
+
+  
+  <section id="checkout" style="display:none;">
+    <h2>Checkout & Billing</h2>
+    <form onsubmit="submitOrder(event)">
+      <label>Full Name</label>
+      <input type="text" required>
+
+      <label>Email</label>
+      <input type="email" required>
+
+      <label>Address</label>
+      <input type="text" required>
+
+      <label>Payment Method</label>
+      <select required>
+        <option value="">Select</option>
+        <option>Credit/Debit Card</option>
+        <option>Cash on Delivery</option>
+      </select>
+
+      <button class="checkout-btn">Confirm Order</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Khalsa Store | Sikh Cultural & Spiritual Goods</p>
+  </footer>
+
+<script>
+let cartCount = 0;
+
+function addToCart(item) {
+  cartCount++;
+  document.getElementById("cartCount").innerText = cartCount;
+  alert(item + " added to your cart!");
+}
+
+function openCheckout() {
+  document.getElementById("checkout").style.display = "block";
+  window.scrollTo({ top: document.getElementById("checkout").offsetTop, behavior: "smooth" });
+}
+
+function scrollToProducts() {
+  document.querySelector("#spiritual").scrollIntoView({ behavior: "smooth" });
+}
+
+function submitOrder(e) {
+  e.preventDefault();
+  alert("Thank you! Your order has been placed successfully.");
+  document.querySelector("form").reset();
+  document.getElementById("checkout").style.display = "none";
+  cartCount = 0;
+  document.getElementById("cartCount").innerText = 0;
+}
+</script>
+
+</body>
+</html>
